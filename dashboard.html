@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Accounts</title>
+
+<!-- Smartsupp Live Chat -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = '5879d6b2550b56aa439bd95a26e2b5f089b9287a';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: #d1d5db;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.phone {
+    width: 100%;
+    max-width: 390px;
+    background: #e8eaf6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 0 30px rgba(0,0,0,0.15);
+}
+
+/* Top Bar */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 14px;
+    background: #e8eaf6;
+}
+
+.search-box {
+    flex: 1;
+    background: white;
+    border-radius: 22px;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: #555;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    cursor: pointer;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 14px;
+}
+
+.bell {
+    position: relative;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.badge {
+    position: absolute;
+    top: -7px;
+    right: -10px;
+    background: #d32f2f;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 2px 5px;
+    min-width: 18px;
+    text-align: center;
+}
+
+.sign-off {
+    font-size: 15px;
+    color: #222;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.page {
+    display: none;
+    padding-bottom: 90px;
+    min-height: 100vh;
+}
+
+.page.active {
+    display: block;
+}
+
+.greeting {
+    padding: 10px 20px 22px;
+    font-size: 28px;
+    font-weight: 400;
+    color: #1a1a1a;
+    line-height: 1.25;
+}
+
+.accounts {
+    padding: 0 16px;
+}
+
+.account-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.account-name {
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.account-balance {
+    font-size: 26px;
+    font-weight: 500;
+    color: #111;
+    margin-bottom: 3px;
+}
+
+.available {
+    font-size: 13px;
+    color: #666;
+}
+
+.open-account {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 20px;
+    color: #5c6bc0;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.fico-card, .bonus-card {
+    background: white;
+    border-radius: 14px;
+    margin: 0 16px 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.fico-score {
+    width: 52px;
+    height: 52px;
+    background: #e8f5e9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2e7d32;
+    border: 3px solid #81c784;
+}
+
+.star {
+    width: 38px;
+    height: 38px;
+    background: #fff8e1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #f9a825;
+}
+
+.page-content {
+    padding: 30px 16px 20px;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.action-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.action-icon {
+    width: 44px;
+    height: 44px;
+    background: #f3f4f6;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 18px;
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #6b7280;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 20%;
+}
+
+.nav-item.active {
+    color: #c41230;
+}
+
+.nav-icon {
+    font-size: 22px;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 11px;
+    color: #9ca3af;
+    padding: 16px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 24px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+}
+
+.modal-content h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.modal-btn {
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background: #c41230;
+    color: white;
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #333;
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="search-box" onclick="openSmartsupp()">
+            <span>🔍</span>
+            <span>Ask Fargo</span>
+        </div>
+        <div class="top-right">
+            <div class="bell" onclick="showLockedPopup()">
+                🔔
+                <div class="badge">9+</div>
+            </div>
+            <div class="sign-off" onclick="signOff()">Sign off</div>
+        </div>
+    </div>
+
+    <!-- ACCOUNTS PAGE -->
+    <div id="accounts" class="page active">
+        <div class="greeting" id="greeting">
+            Good afternoon,<br><span id="userName">User</span>
+        </div>
+
+        <div class="accounts">
+            <div class="account-card">
+                <div class="account-name">EVERYDAY CHECKING ...0987</div>
+                <div class="account-balance">$10,000,000.00</div>
+                <div class="available">Available balance</div>
+            </div>
+
+            <div class="account-card">
+                <div class="account-name">WAY2SAVE ...3478</div>
+                <div class="account-balance">$100,000.00</div>
+                <div class="available">Available balance</div>
+            </div>
+        </div>
+
+        <a href="https://www.wellsfargo.com/checking/" target="_blank" class="open-account">
+            <span>+</span> Open new account
+        </a>
+
+        <div class="fico-card">
+            <div class="fico-score">785</div>
+            <div>
+                <strong>Your FICO® Score went up 10 points</strong><br>
+                <span style="font-size:12px;color:#666">Updated 04/19/2024</span>
+            </div>
+        </div>
+
+        <div class="bonus-card">
+            <div class="star">★</div>
+            <div>Earn 20k bonus points</div>
+        </div>
+
+        <div class="disclaimer">
+            your wells fargo account is locked<br>
+            contact wells fargo customer support 
+        </div>
+    </div>
+
+    <!-- Other Pages (Deposit, Transfer, Explore, Menu) -->
+    <div id="deposit" class="page">
+        <div class="page-content">
+            <div class="page-title">Deposit</div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">📷</div><div><div class="action-text">Deposit a check</div><div class="action-sub">Take a photo of your check</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">💵</div><div><div class="action-text">Deposit cash</div><div class="action-sub">At an ATM or branch</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">📱</div><div><div class="action-text">Direct deposit</div><div class="action-sub">Set up or manage</div></div></div>
+        </div>
+    </div>
+
+    <div id="transfer" class="page">
+        <div class="page-content">
+            <div class="page-title">Pay & Transfer</div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">↔️</div><div><div class="action-text">Transfer money</div><div class="action-sub">Between your accounts</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">👤</div><div><div class="action-text">Send money to someone</div><div class="action-sub">Zelle® or wire</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">📄</div><div><div class="action-text">Pay bills</div><div class="action-sub">Schedule or manage payments</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">💳</div><div><div class="action-text">Pay credit cards</div><div class="action-sub">Make a payment</div></div></div>
+        </div>
+    </div>
+
+    <div id="explore" class="page">
+        <div class="page-content">
+            <div class="page-title">Explore</div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">🎁</div><div><div class="action-text">Offers & rewards</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">📈</div><div><div class="action-text">Credit & lending</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">🛡️</div><div><div class="action-text">Security center</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">📍</div><div><div class="action-text">Find ATM or branch</div></div></div>
+        </div>
+    </div>
+
+    <div id="menu" class="page">
+        <div class="page-content">
+            <div class="page-title">Menu</div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">👤</div><div><div class="action-text">Profile & settings</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">🔔</div><div><div class="action-text">Alerts & notifications</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">📄</div><div><div class="action-text">Statements & documents</div></div></div>
+            <div class="action-card" onclick="showLockedPopup()"><div class="action-icon">❓</div><div><div class="action-text">Help & support</div></div></div>
+            <div class="action-card" style="margin-top:20px" onclick="signOff()"><div class="action-icon">🚪</div><div><div class="action-text">Sign off</div></div></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-item active" onclick="showPage('accounts')"><div class="nav-icon">🏠</div><div>Accounts</div></button>
+        <button class="nav-item" onclick="showPage('deposit')"><div class="nav-icon">📷</div><div>Deposit</div></button>
+        <button class="nav-item" onclick="showPage('transfer')"><div class="nav-icon">💸</div><div>Pay & Transfer</div></button>
+        <button class="nav-item" onclick="showPage('explore')"><div class="nav-icon">🧭</div><div>Explore</div></button>
+        <button class="nav-item" onclick="showPage('menu')"><div class="nav-icon">☰</div><div>Menu</div></button>
+    </div>
+</div>
+
+<!-- Locked Popup -->
+<div class="modal" id="lockedModal">
+    <div class="modal-content">
+        <h3>Account Currently Locked</h3>
+        <p>Your account is currently locked. Contact customer care to learn how to reactivate your account.</p>
+        <button class="modal-btn btn-primary" onclick="contactSmarts()">Contact Wells Fargo</button>
+        <button class="modal-btn btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+    // Dynamic Greeting + Name from URL
+    function updateGreeting() {
+        const hour = new Date().getHours();
+        let timeGreeting = "Good evening";
+        if (hour >= 5 && hour < 12) timeGreeting = "Good morning";
+        else if (hour >= 12 && hour < 17) timeGreeting = "Good afternoon";
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let fullName = urlParams.get('name') || "User";
+        let firstName = fullName.trim().split(" ")[0];
+
+        document.getElementById("greeting").innerHTML = `${timeGreeting},<br><span id="userName">${firstName}</span>`;
+    }
+    updateGreeting();
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    function showLockedPopup() {
+        document.getElementById('lockedModal').classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('lockedModal').classList.remove('show');
+    }
+
+    function openSmartsupp() {
+        if (typeof smartsupp === 'function') {
+            smartsupp('chat:open');
+        }
+    }
+
+    function contactSmarts() {
+        openSmartsupp();
+        closeModal();
+    }
+
+    function signOff() {
+        window.location.href = "https://wellsfargocomhelp.github.io/Wellsfargo.com/";
+    }
+</script>
+
+</body>
+</html>
